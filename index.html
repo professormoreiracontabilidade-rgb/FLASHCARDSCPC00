@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcards CPC 00 - Curso de Contabilidade Professor Moreira</title>
+<style>
+:root {
+  --azul-900:#0b2f57;
+  --azul-800:#123f6d;
+  --azul-700:#1e5f99;
+  --azul-600:#2f78b7;
+  --azul-500:#3b82c4;
+  --azul-100:#e6f2ff;
+  --branco:#ffffff;
+  --dourado:#fbbf24;
+  --verde:#22c55e;
+  --cinza:#e5e7eb;
+  --texto:#f8fafc;
+}
+* { box-sizing:border-box; }
+html,body {
+  margin:0; padding:0; min-height:100%;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, var(--azul-900), var(--azul-700));
+  color: var(--texto);
+}
+body { padding-bottom:70px; }
+.header {
+  position:sticky; top:0; z-index:10;
+  background: rgba(11,47,87,.96);
+  border-bottom:3px solid rgba(255,255,255,.18);
+  padding:12px 14px;
+  text-align:center;
+  box-shadow:0 8px 25px rgba(0,0,0,.25);
+}
+.header h1 { margin:0; font-size:clamp(18px,2.5vw,30px); letter-spacing:.5px; }
+.header .sub { margin-top:4px; font-size:clamp(14px,1.8vw,20px); font-weight:700; color:#dbeafe; }
+.stats {
+  max-width:1280px; margin:12px auto 0; padding:0 12px;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:10px;
+}
+.stat {
+  background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.22);
+  border-radius:14px; padding:10px; text-align:center; font-weight:800;
+  box-shadow:0 5px 14px rgba(0,0,0,.12);
+}
+.notice {
+  max-width:1280px; margin:14px auto 10px; width:95%;
+  background: linear-gradient(90deg,#1e5f99,#3b82c4);
+  color:white; border:2px solid rgba(255,255,255,.45);
+  border-radius:18px; padding:14px; text-align:center; font-size:clamp(19px,2.4vw,30px);
+  font-weight:900; animation:pulse 1.8s infinite ease-in-out;
+}
+.notice small { display:block; margin-top:6px; font-size:clamp(14px,1.8vw,20px); font-weight:700; }
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.015)} }
+.progress-wrap { max-width:1280px; width:95%; margin:0 auto 12px; }
+.progress-label { display:flex; justify-content:space-between; font-weight:800; margin-bottom:6px; }
+.progress-bar { height:16px; background:rgba(255,255,255,.25); border-radius:99px; overflow:hidden; }
+.progress-fill { height:100%; width:1%; background:linear-gradient(90deg,#93c5fd,#ffffff); border-radius:99px; transition:.35s; }
+.stage {
+  width:95vw; max-width:1280px; min-height:min(72vh,720px); margin:0 auto;
+  perspective:1800px;
+}
+.card {
+  width:100%; min-height:min(72vh,720px); position:relative; cursor:pointer;
+  transform-style:preserve-3d; transition:transform .5s ease;
+}
+.card.flipped { transform:rotateY(180deg); }
+.face {
+  position:absolute; inset:0; backface-visibility:hidden;
+  border-radius:28px; padding:clamp(22px,3.2vw,52px);
+  background:linear-gradient(145deg,#f8fbff,#dbeafe);
+  color:#082f49; box-shadow:0 18px 45px rgba(0,0,0,.32);
+  border:4px solid rgba(255,255,255,.9);
+  display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;
+  overflow:auto;
+}
+.back { transform:rotateY(180deg); align-items:stretch; text-align:left; }
+.kicker { font-size:clamp(22px,3vw,38px); font-weight:1000; color:#0b2f57; margin-bottom:18px; text-align:center; }
+.question { font-size:clamp(30px,4.2vw,58px); line-height:1.12; font-weight:1000; }
+.tap { margin-top:28px; color:#1e5f99; font-size:clamp(16px,2vw,24px); font-weight:900; }
+.answer { font-size:clamp(24px,3vw,38px); font-weight:1000; color:#0b2f57; margin-bottom:14px; }
+.block {
+  background:white; border-left:8px solid var(--azul-600); border-radius:16px;
+  padding:14px 16px; margin:10px 0; box-shadow:0 5px 14px rgba(15,23,42,.08);
+}
+.block h3 { margin:0 0 6px; font-size:clamp(18px,2vw,26px); color:#0b2f57; }
+.block p { margin:0; font-size:clamp(18px,1.8vw,24px); line-height:1.35; font-weight:700; }
+.actions {
+  max-width:1280px; width:95%; margin:14px auto;
+  display:grid; grid-template-columns:repeat(6,1fr); gap:10px;
+}
+button {
+  border:none; border-radius:16px; padding:14px 10px;
+  background:linear-gradient(180deg,#2f78b7,#123f6d);
+  color:white; font-size:clamp(14px,1.6vw,20px); font-weight:1000;
+  cursor:pointer; box-shadow:0 7px 16px rgba(0,0,0,.22);
+}
+button:hover { filter:brightness(1.08); }
+button.activeFav { background:linear-gradient(180deg,#fbbf24,#b45309); color:#111827; }
+button.activeDom { background:linear-gradient(180deg,#22c55e,#15803d); }
+.grid-panel {
+  display:none; max-width:1280px; width:95%; margin:8px auto 18px;
+  background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3);
+  border-radius:22px; padding:14px;
+}
+.grid-panel.show { display:block; }
+.grid {
+  display:grid; grid-template-columns:repeat(10,1fr); gap:8px;
+}
+.num {
+  border-radius:12px; padding:10px 0; text-align:center; font-weight:1000;
+  background:#e5e7eb; color:#0f172a; cursor:pointer; border:2px solid transparent;
+}
+.num.current { background:#2f78b7; color:white; border-color:white; }
+.num.dominated { background:#22c55e; color:white; }
+.num.favorite::after { content:" ⭐"; }
+.footer {
+  position:fixed; left:0; right:0; bottom:0; z-index:20;
+  background:#082f49; color:#fff; text-align:center; padding:11px;
+  font-size:clamp(13px,1.4vw,18px); font-weight:900;
+  border-top:3px solid rgba(255,255,255,.2);
+}
+@media (max-width:700px) {
+  .stats { grid-template-columns:repeat(2,1fr); }
+  .stage,.card { min-height:540px; }
+  .actions { grid-template-columns:repeat(2,1fr); }
+  .grid { grid-template-columns:repeat(5,1fr); }
+  .face { border-radius:22px; }
+}
+@media print {
+  body { background:white; color:black; padding:0; }
+  .header,.stats,.notice,.progress-wrap,.actions,.grid-panel,.footer { display:none!important; }
+  .stage { width:100%; max-width:none; }
+  .card { break-inside:avoid; transform:none!important; min-height:auto; }
+  .face { position:relative; min-height:520px; page-break-inside:avoid; margin-bottom:18px; box-shadow:none; border:2px solid #123f6d; }
+  .back { transform:none; }
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <h1>CURSO DE CONTABILIDADE PROFESSOR MOREIRA</h1>
+  <div class="sub">📚 Flashcards Premium • Tema: CPC 00 – Estrutura Conceitual</div>
+</header>
+
+<section class="stats">
+  <div class="stat">📚 <span id="currentStat">Cartão 1/100</span></div>
+  <div class="stat">⭐ Favoritos <span id="favStat">0</span></div>
+  <div class="stat">🏆 Dominados <span id="domStat">0</span></div>
+  <div class="stat">⏰ <span id="timeStat">00:00:00</span></div>
+</section>
+
+<div class="notice">👆 APERTE NO CARTÃO 👆<small>📚 Para visualizar a resposta e a explicação</small></div>
+
+<section class="progress-wrap">
+  <div class="progress-label"><span id="progressText">Cartão 1 de 100</span><span id="progressPct">1%</span></div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</section>
+
+<main class="stage">
+  <div class="card" id="card" aria-label="Flashcard" tabindex="0">
+    <section class="face front">
+      <div class="kicker">📚 PERGUNTA</div>
+      <div class="question" id="question"></div>
+      <div class="tap">Toque para ver a resposta</div>
+    </section>
+    <section class="face back">
+      <div class="answer">✅ RESPOSTA: <span id="answer"></span></div>
+      <div class="block"><h3>💡 EXPLICAÇÃO</h3><p id="explanation"></p></div>
+      <div class="block"><h3>🎯 DICA DE PROVA</h3><p id="tip"></p></div>
+      <div class="block"><h3>⚠️ PEGADINHA DE BANCA</h3><p id="trap"></p></div>
+      <div class="tap" style="text-align:center">Toque para voltar à pergunta</div>
+    </section>
+  </div>
+</main>
+
+<section class="actions">
+  <button id="prev">⬅️ ANTERIOR</button>
+  <button id="next">➡️ PRÓXIMO</button>
+  <button id="fav">⭐ FAVORITAR</button>
+  <button id="dom">🏆 DOMINEI</button>
+  <button id="restart">🔄 REINICIAR</button>
+  <button id="menu">🔢 CARTÕES</button>
+</section>
+
+<section class="grid-panel" id="gridPanel">
+  <div class="grid" id="grid"></div>
+</section>
+
+<footer class="footer">Curso de Contabilidade Professor Moreira • WhatsApp (61) 98532-3574</footer>
+
+<script>
+const cards = [{"q": "Qual é o objetivo do relatório financeiro para fins gerais?", "a": "Fornecer informações financeiras sobre a entidade que reporta, úteis aos usuários primários na tomada de decisões sobre oferta de recursos.", "e": "O foco não é atender a todos os desejos informacionais, mas oferecer informação útil para decisões de investir, emprestar ou conceder crédito.", "d": "Usuários primários: investidores, credores por empréstimos e outros credores, existentes e potenciais.", "p": "A banca troca por “atender à administração” ou “maximizar resultado”. Errado."}, {"q": "Quem são os usuários primários do relatório financeiro para fins gerais?", "a": "Investidores, credores por empréstimos e outros credores, existentes e potenciais.", "e": "São usuários que precisam decidir se compram, vendem, mantêm instrumentos de patrimônio/dívida ou concedem crédito.", "d": "Decore: investidores + credores = usuários primários.", "p": "Reguladores, governo e público podem usar, mas não são o foco principal."}, {"q": "Os relatórios financeiros para fins gerais são direcionados ao público em geral?", "a": "Não diretamente. O público pode considerá-los úteis, mas o direcionamento é aos usuários primários.", "e": "O CPC 00 deixa claro que nem todos os usuários possuem as mesmas necessidades de informação.", "d": "Quando a questão falar “público em geral”, cuidado com a palavra “direcionados”.", "p": "A banca coloca empregados, governo e administradores como usuários principais."}, {"q": "Os usuários primários podem exigir informações diretamente da entidade?", "a": "Geralmente, não. Eles dependem dos relatórios financeiros para muitas informações de que necessitam.", "e": "Por isso os relatórios financeiros para fins gerais são importantes: suprem necessidades comuns de informação.", "d": "FGV gosta de afirmar que investidores e credores “devem se basear” nesses relatórios para muitas informações.", "p": "Pegadinha: dizer que eles podem exigir qualquer informação diretamente."}, {"q": "Quais decisões são apoiadas pelo relatório financeiro?", "a": "Comprar, vender ou manter instrumentos de patrimônio e dívida; conceder ou liquidar empréstimos e outros créditos; votar ou influenciar a administração.", "e": "As decisões giram em torno da oferta de recursos à entidade.", "d": "Pense: investir, emprestar, cobrar e avaliar gestão.", "p": "Não confunda com decisões internas como definir preço de venda ou estratégia operacional."}, {"q": "Relatórios financeiros mostram o valor exato da entidade?", "a": "Não. Eles fornecem informações úteis, mas normalmente não indicam o valor da entidade como um todo.", "e": "O valor da entidade depende de julgamento, mercado, expectativas e outros fatores externos.", "d": "Se a alternativa disser “mostram o valor da entidade”, desconfie.", "p": "CPC 00 não promete avaliação completa do negócio."}, {"q": "O que os usuários avaliam ao analisar a entidade?", "a": "As perspectivas de fluxos de caixa futuros e a atuação da administração sobre os recursos econômicos da entidade.", "e": "Investidores e credores querem saber se receberão retorno, dividendos, juros ou principal.", "d": "Fluxo de caixa futuro é expressão-chave.", "p": "A banca troca por lucro máximo do período."}, {"q": "Qual a importância da administração no CPC 00?", "a": "Os relatórios ajudam a avaliar como a administração cumpriu sua responsabilidade sobre os recursos econômicos da entidade.", "e": "Isso envolve stewardship: gestão, uso eficiente e proteção dos recursos.", "d": "Decore: decisão econômica + avaliação da gestão.", "p": "Não é relatório feito principalmente para a administração."}, {"q": "O regime de competência é base importante no relatório financeiro?", "a": "Sim. Ele retrata os efeitos de transações e eventos quando ocorrem, e não apenas quando caixa é recebido ou pago.", "e": "Permite melhor avaliação do desempenho e das mudanças nos recursos econômicos.", "d": "Competência: evento ocorrido, reconhecimento contábil adequado.", "p": "Pegadinha: dizer que o CPC 00 prioriza regime de caixa."}, {"q": "A informação sobre fluxos de caixa também é útil?", "a": "Sim. Informações sobre fluxos de caixa ajudam a avaliar a capacidade da entidade de gerar caixa e equivalentes.", "e": "O relatório financeiro combina desempenho por competência com informações sobre caixa.", "d": "Questões podem misturar DFC com objetivo do relatório.", "p": "Não pense que competência elimina a importância do caixa."}, {"q": "Quais são as características qualitativas fundamentais?", "a": "Relevância e representação fidedigna.", "e": "A informação útil precisa fazer diferença nas decisões e representar adequadamente o fenômeno econômico.", "d": "Mnemônico: Relevância + Representação Fidedigna = Fundamentais.", "p": "Comparabilidade, verificabilidade, tempestividade e compreensibilidade são de melhoria."}, {"q": "O que é relevância?", "a": "É a capacidade de a informação fazer diferença nas decisões dos usuários.", "e": "A informação relevante pode influenciar decisões mesmo que alguns usuários optem por não utilizá-la.", "d": "Expressão-chave: capaz de fazer diferença.", "p": "Pegadinha: confundir relevância com materialidade ou compreensibilidade."}, {"q": "Quando a informação possui valor preditivo?", "a": "Quando pode ser usada como dado de entrada em processos empregados para prever resultados futuros.", "e": "Não precisa ser uma previsão pronta; basta auxiliar o usuário a formar expectativas.", "d": "Receita atual pode ajudar a prever receita futura.", "p": "A banca diz que valor preditivo exige previsão exata. Errado."}, {"q": "Quando a informação possui valor confirmatório?", "a": "Quando fornece feedback sobre avaliações anteriores, confirmando ou alterando expectativas passadas.", "e": "Serve para comparar o que foi previsto com o que aconteceu.", "d": "Valor confirmatório ajuda o aluno a lembrar de “feedback”.", "p": "Pegadinha: afirmar que valor preditivo jamais tem valor confirmatório."}, {"q": "A mesma informação pode ter valor preditivo e confirmatório?", "a": "Sim. Os dois valores estão inter-relacionados.", "e": "Exemplo: receita do ano corrente pode ajudar a prever receitas futuras e confirmar previsões anteriores.", "d": "Se a questão disser “jamais”, quase sempre está errada.", "p": "Banca Cebraspe adora negar a coexistência dos dois valores."}, {"q": "O que é materialidade?", "a": "É um aspecto específico da relevância, baseado na natureza ou magnitude da informação, ou ambas.", "e": "Uma informação é material se sua omissão, distorção ou ocultação puder influenciar decisões dos usuários.", "d": "Materialidade depende do contexto da entidade.", "p": "Não há limite numérico universal no CPC 00."}, {"q": "Bens de pequeno valor podem ser reconhecidos diretamente como despesa/custo?", "a": "Sim, quando a informação individual não for material para justificar controle mais complexo.", "e": "Isso se relaciona à relevância/materialidade e ao custo-benefício da informação.", "d": "Em prova, “valor baixo” costuma remeter à materialidade.", "p": "Cuidado: não é licença para ignorar itens relevantes."}, {"q": "O que é representação fidedigna?", "a": "É representar fielmente a essência do fenômeno econômico que se pretende representar.", "e": "Para ser fidedigna, a representação deve ser completa, neutra e isenta de erros.", "d": "Trinca obrigatória: completa + neutra + isenta de erros.", "p": "A banca troca por comparável, tempestiva ou compreensível."}, {"q": "Quais são os atributos da representação fidedigna?", "a": "Completude, neutralidade e isenção de erros.", "e": "A completude inclui informações necessárias; a neutralidade evita viés; a isenção de erros não significa perfeição absoluta.", "d": "Decore a frase da FGV: completa, neutra e isenta de erros.", "p": "“Livre de erros” não significa exatidão perfeita em estimativas."}, {"q": "O que significa representação completa?", "a": "Inclui todas as informações necessárias para que o usuário compreenda o fenômeno representado.", "e": "Pode envolver descrição, explicações e detalhes sobre incertezas de mensuração.", "d": "Completa não quer dizer excesso de informação irrelevante.", "p": "Pegadinha: omitir premissas importantes de estimativa."}, {"q": "O que é neutralidade?", "a": "Ausência de viés na seleção ou apresentação da informação financeira.", "e": "A informação neutra não é manipulada para aumentar a probabilidade de determinado comportamento do usuário.", "d": "Neutralidade é compatível com prudência.", "p": "A banca afirma que neutralidade não tem propósito. Errado."}, {"q": "O que é prudência no CPC 00?", "a": "É o exercício de cautela ao fazer julgamentos sob condições de incerteza.", "e": "A prudência ajuda a evitar superavaliação de ativos/receitas e subavaliação de passivos/despesas, mas sem assimetria indevida.", "d": "Prudência não autoriza pessimismo contábil artificial.", "p": "Pegadinha: dizer que prudência exige sempre evidência mais forte para ativos do que para passivos."}, {"q": "Neutralidade é incompatível com prudência?", "a": "Não. Neutralidade é compatível com o exercício da prudência.", "e": "A prudência deve ser cautelosa, mas não tendenciosa.", "d": "Cuidado com alternativas que colocam prudência como conservadorismo exagerado.", "p": "FGV já cobrou que informação neutra pode ser prudente."}, {"q": "O que significa isenção de erros?", "a": "Significa ausência de erros ou omissões no processo usado para produzir a informação, dentro dos limites possíveis.", "e": "Não garante perfeição absoluta, especialmente em estimativas.", "d": "Estimativa pode ser fidedigna se método e dados forem adequados e divulgados.", "p": "Pegadinha: representação fidedigna não é precisão total em todos os aspectos."}, {"q": "A essência econômica pode prevalecer sobre a forma legal?", "a": "Sim. Para representar fidedignamente, deve-se considerar a substância econômica do fenômeno.", "e": "A forma legal é relevante, mas não deve superar a essência quando houver conflito.", "d": "Essência sobre a forma é tema clássico de prova.", "p": "A banca diz “primazia da forma legal”. Errado."}, {"q": "Características de melhoria tornam útil informação irrelevante?", "a": "Não. Elas melhoram a utilidade, mas não tornam útil uma informação irrelevante ou não fidedigna.", "e": "Primeiro vêm relevância e representação fidedigna; depois aplicam-se as melhorias.", "d": "Ordem lógica: fundamental antes de melhoria.", "p": "Se faltar relevância ou fidedignidade, melhoria não salva."}, {"q": "Quais são as características qualitativas de melhoria?", "a": "Comparabilidade, verificabilidade, tempestividade e compreensibilidade.", "e": "Elas aumentam a utilidade da informação que já é relevante e fidedigna.", "d": "Mnemônico: CoVeTeCom = Comparabilidade, Verificabilidade, Tempestividade, Compreensibilidade.", "p": "Não inclua neutralidade como melhoria."}, {"q": "O que é comparabilidade?", "a": "Permite identificar e compreender semelhanças e diferenças entre itens.", "e": "Ajuda a comparar períodos da mesma entidade e entidades diferentes.", "d": "Comparabilidade exige consistência, mas não uniformidade cega.", "p": "Pegadinha: dizer que todas as entidades devem usar exatamente os mesmos métodos."}, {"q": "O que é consistência?", "a": "É o uso dos mesmos métodos para os mesmos itens, de período a período ou entre entidades, ajudando a comparabilidade.", "e": "Consistência é meio para alcançar comparabilidade, não sinônimo perfeito.", "d": "Políticas contábeis consistentes favorecem análise de tendência.", "p": "A banca troca consistência por relevância."}, {"q": "Demonstrações comparativas ajudam qual característica?", "a": "Ajudam a comparabilidade.", "e": "Informações de períodos anteriores permitem identificar mudanças e tendências.", "d": "Quando a questão falar “mudanças e tendências”, pense em comparabilidade.", "p": "Não confunda com tempestividade."}, {"q": "Pode haver mudança de política ou base de mensuração?", "a": "Sim, se a mudança for exigida ou resultar em informação mais relevante e fidedigna.", "e": "Mudanças podem reduzir comparabilidade/compreensibilidade, mas podem ser justificadas por maior utilidade.", "d": "Mudança não é proibida; deve ser justificada e divulgada.", "p": "Pegadinha: afirmar que consistência impede qualquer mudança."}, {"q": "O que é verificabilidade?", "a": "Ajuda a assegurar que diferentes observadores bem informados e independentes possam chegar ao consenso de que a representação é fidedigna.", "e": "O consenso não precisa ser acordo completo.", "d": "Palavra-chave: observadores independentes e bem informados.", "p": "Não é garantia de verdade absoluta."}, {"q": "Verificação pode ser direta?", "a": "Sim. Verificação direta ocorre pela observação direta, como contagem de caixa ou observação de preço de mercado.", "e": "É conferência objetiva do item ou valor.", "d": "Exemplo: contar dinheiro no caixa.", "p": "Pegadinha: chamar recálculo de método de estoque de direta."}, {"q": "Verificação pode ser indireta?", "a": "Sim. Verificação indireta ocorre pela checagem dos dados de entrada e recálculo do resultado por metodologia adequada.", "e": "Exemplo: verificar valor contábil do estoque conferindo entradas e recalculando o estoque final.", "d": "Recálculo = forte indício de verificação indireta.", "p": "FGV gosta desse exemplo."}, {"q": "O que é tempestividade?", "a": "É disponibilizar informações aos tomadores de decisão a tempo de serem capazes de influenciar suas decisões.", "e": "Informação atrasada tende a perder utilidade, embora algumas informações antigas ainda possam ser úteis.", "d": "Frase-chave: a tempo de influenciar decisões.", "p": "Pegadinha: “modificar” decisões em vez de influenciar."}, {"q": "Informação antiga nunca é útil?", "a": "Errado. Informação antiga pode continuar útil para identificar tendências ou confirmar avaliações.", "e": "Tempestividade melhora utilidade, mas não elimina toda utilidade de informação passada.", "d": "A palavra “sempre” costuma tornar a assertiva errada.", "p": "Tempestividade não significa imediatismo sem critério."}, {"q": "Baixar estoque perdido antes de laudo oficial pode representar qual característica?", "a": "Tempestividade, quando a informação é disponibilizada a tempo de influenciar decisões.", "e": "A utilidade da informação pode justificar reconhecimento tempestivo, desde que haja base adequada.", "d": "CFC já cobrou perda de estoque por chuvas como tempestividade.", "p": "Cuidado para não marcar verificabilidade apenas porque falta laudo."}, {"q": "O que é compreensibilidade?", "a": "É classificar, caracterizar e apresentar informações de modo claro e conciso.", "e": "Pressupõe usuários com conhecimento razoável e disposição para analisar diligentemente as informações.", "d": "Clareza e concisão são palavras-chave.", "p": "Não significa que qualquer pessoa, sem conhecimento, entenderá tudo."}, {"q": "Relatórios devem excluir temas complexos para serem compreensíveis?", "a": "Não. Informação relevante não deve ser excluída apenas por ser complexa.", "e": "Alguns fenômenos econômicos são complexos e precisam ser apresentados adequadamente.", "d": "Compreensibilidade não é simplificação enganosa.", "p": "Pegadinha: retirar informação difícil para facilitar leitura."}, {"q": "Quem é o usuário considerado na compreensibilidade?", "a": "Usuário com conhecimento razoável das atividades comerciais e econômicas, que revisa e analisa as informações de modo diligente.", "e": "O relatório não é feito apenas para leigos absolutos.", "d": "Banca pode descrever alguém que estudou o negócio: isso reforça compreensibilidade.", "p": "Não confunda com administração interna."}, {"q": "Qual é a restrição generalizada da informação financeira?", "a": "O custo.", "e": "Os benefícios de fornecer a informação devem justificar os custos de coletar, processar, verificar, divulgar, analisar e interpretar.", "d": "Custo-benefício é restrição geral.", "p": "Pegadinha: achar que toda informação útil deve ser divulgada independentemente do custo."}, {"q": "Quem suporta os custos da informação financeira?", "a": "Fornecedores gastam esforços, mas os usuários acabam arcando indiretamente com custos, como retornos reduzidos.", "e": "Usuários também podem incorrer em custos de análise e interpretação.", "d": "Custo existe para preparadores e usuários.", "p": "Cuidado com alternativas que negam custos para usuários."}, {"q": "Se o custo superar o benefício, qual conclusão?", "a": "A informação pode não justificar sua apresentação.", "e": "O CPC 00 reconhece que a divulgação impõe custos e deve gerar benefícios suficientes.", "d": "Questão com gastos altos e pouco retorno: custo maior que benefício.", "p": "Não confunda com falta de tempestividade ou verificabilidade."}, {"q": "Qual é a premissa da continuidade operacional?", "a": "Presume-se que a entidade continuará em operação por futuro previsível, sem intenção ou necessidade de liquidação ou encerramento.", "e": "Se houver intenção de liquidar, as demonstrações podem precisar de base diferente.", "d": "Palavra-chave: não liquidar nem deixar de negociar.", "p": "Pegadinha: usar continuidade mesmo quando a administração decidiu liquidar."}, {"q": "Se a entidade pretende liquidar após o período, usa continuidade?", "a": "Não. Deve elaborar as demonstrações sem o pressuposto de continuidade, ou em base apropriada diferente.", "e": "A decisão de liquidar muda a base de elaboração das demonstrações.", "d": "Quando aparecer “pretende liquidar”, marque sem continuidade.", "p": "Apenas divulgar em nota pode não ser suficiente."}, {"q": "O que são demonstrações contábeis?", "a": "Forma estruturada de fornecer informações sobre ativos, passivos, patrimônio líquido, receitas e despesas da entidade que reporta.", "e": "Servem para retratar posição financeira e desempenho financeiro.", "d": "Demonstrações são parte central dos relatórios financeiros.", "p": "Não são feitas para atender somente usuários internos."}, {"q": "As demonstrações contábeis são elaboradas exclusivamente para usuários externos?", "a": "Não exclusivamente. O foco dos relatórios financeiros para fins gerais são usuários primários externos, mas a frase “exclusivamente” é perigosa.", "e": "A administração pode obter informações internas diretamente, mas o relatório tem finalidade geral.", "d": "Cuidado com absolutos: sempre, nunca, apenas, exclusivamente.", "p": "Cebraspe costuma usar “externos” de forma rígida."}, {"q": "O que é entidade que reporta?", "a": "É a entidade obrigada ou que opta por elaborar demonstrações contábeis para fins gerais.", "e": "Pode ser uma única entidade ou parte de entidade, e não precisa ser entidade legal separada.", "d": "Entidade que reporta não é necessariamente pessoa jurídica isolada.", "p": "Pegadinha: limitar à forma legal."}, {"q": "O que são demonstrações consolidadas?", "a": "Demonstrações da controladora e suas controladas apresentadas como uma única entidade que reporta.", "e": "Mostram ativos, passivos, PL, receitas e despesas do grupo econômico como se fosse uma entidade única.", "d": "CFC cobra: controladora + controladas como uma única entidade.", "p": "Pegadinha: “como entidades independentes”."}, {"q": "O que são demonstrações não consolidadas?", "a": "Demonstrações que fornecem informações apenas sobre a controladora, e não sobre suas controladas como grupo.", "e": "Podem ser úteis, mas não substituem a visão consolidada quando exigida.", "d": "Separar consolidada de individual é básico em prova.", "p": "Pegadinha: dizer que consolidada mostra apenas controladas."}, {"q": "Quais são os elementos das demonstrações contábeis ligados à posição financeira?", "a": "Ativos, passivos e patrimônio líquido.", "e": "Eles representam recursos econômicos e reivindicações contra a entidade.", "d": "Balanço patrimonial: A, P e PL.", "p": "Receitas e despesas pertencem ao desempenho."}, {"q": "Quais elementos estão ligados ao desempenho financeiro?", "a": "Receitas e despesas.", "e": "Representam alterações em ativos, passivos e patrimônio líquido que refletem o desempenho da entidade.", "d": "DRE e resultado: receitas e despesas.", "p": "Pegadinha: incluir ativo como elemento de desempenho."}, {"q": "O que é ativo no CPC 00?", "a": "Recurso econômico presente controlado pela entidade como resultado de eventos passados.", "e": "O recurso econômico é um direito que tem potencial de produzir benefícios econômicos.", "d": "Trinca do ativo: recurso presente + controle + evento passado.", "p": "Não precisa ser propriedade da entidade."}, {"q": "Ativo precisa ser de propriedade da entidade?", "a": "Não. O essencial é o controle do recurso econômico, não a propriedade legal.", "e": "A entidade pode controlar benefícios econômicos mesmo sem ser proprietária formal.", "d": "Controle é mais importante que propriedade.", "p": "Pegadinha clássica: “de propriedade da entidade”."}, {"q": "Ativo precisa ser bem corpóreo?", "a": "Não. Ativos podem ser tangíveis ou intangíveis.", "e": "Direitos, patentes, softwares e marcas podem ser ativos se atenderem à definição.", "d": "Ativo = recurso econômico, não necessariamente objeto físico.", "p": "Pegadinha: limitar ativo a bem corpóreo."}, {"q": "Ativo deve decorrer de evento passado?", "a": "Sim. O controle presente do recurso deve resultar de eventos passados.", "e": "Eventos futuros esperados, sozinhos, não geram ativo atual.", "d": "Evento passado é elemento da definição.", "p": "Cuidado com “atrelado a eventos futuros previsíveis”."}, {"q": "Ativo precisa ter potencial de benefícios econômicos?", "a": "Sim. O recurso econômico deve ter potencial de produzir benefícios econômicos.", "e": "Não precisa haver certeza nem alta probabilidade, mas deve existir potencial.", "d": "Palavra-chave: potencial.", "p": "Banca pode trocar potencial por garantia absoluta."}, {"q": "O que é recurso econômico?", "a": "É um direito que tem o potencial de produzir benefícios econômicos.", "e": "O ativo não é o objeto em si necessariamente; é o direito ou conjunto de direitos controlados.", "d": "Direito + potencial = recurso econômico.", "p": "Pegadinha: confundir recurso econômico com propriedade física."}, {"q": "Quais são exemplos de benefícios econômicos de um ativo?", "a": "Receber caixa, trocar recursos, produzir bens/serviços, reduzir saídas de caixa ou liquidar obrigações.", "e": "O benefício econômico pode ocorrer de várias formas, não apenas venda direta.", "d": "Ativo pode gerar benefício por uso, venda ou economia de custos.", "p": "Pegadinha: exigir entrada direta de caixa."}, {"q": "O que significa controlar um recurso econômico?", "a": "Ter a capacidade presente de direcionar o uso do recurso e obter os benefícios econômicos que podem fluir dele.", "e": "Controle envolve acesso aos benefícios e capacidade de impedir terceiros de acessá-los.", "d": "Controle é conceito central do ativo.", "p": "Posse física legal pode ser indicador, mas não é essencial isoladamente."}, {"q": "Posse física legal é sempre indicador necessário de controle?", "a": "Não. Pode ser indicador em alguns casos, mas não é requisito absoluto.", "e": "A entidade pode controlar recurso sem posse física ou propriedade formal.", "d": "Cuidado com questões que pedem a exceção entre indicadores.", "p": "Não marque posse física como essencial."}, {"q": "O que é passivo no CPC 00?", "a": "Obrigação presente da entidade de transferir um recurso econômico como resultado de eventos passados.", "e": "A obrigação deve existir no presente e decorrer de evento passado.", "d": "Trinca do passivo: obrigação presente + transferência de recurso + evento passado.", "p": "Pegadinha: obrigação futura, sem obrigação presente."}, {"q": "Passivo é obrigação futura?", "a": "Não. Passivo é obrigação presente que poderá exigir transferência futura de recurso econômico.", "e": "A liquidação pode ocorrer no futuro, mas a obrigação já existe no presente.", "d": "Presente é a palavra decisiva.", "p": "A banca troca “presente” por “futura”."}, {"q": "O que caracteriza obrigação presente?", "a": "A entidade não tem capacidade prática de evitar a transferência de recurso econômico.", "e": "Pode decorrer de contrato, lei ou prática que cria expectativa válida.", "d": "Sem obrigação presente, não há passivo.", "p": "Pegadinha: intenção futura de gastar não cria passivo."}, {"q": "Evento passado é necessário para passivo?", "a": "Sim. A obrigação presente deve resultar de eventos passados.", "e": "Exemplo: serviço já prestado por fornecedor gera obrigação de pagar.", "d": "Serviço recebido + valor mensurável = passivo.", "p": "Não reconheça passivo por compra planejada."}, {"q": "O que é patrimônio líquido?", "a": "Participação residual nos ativos da entidade após a dedução de todos os seus passivos.", "e": "É a reivindicação residual dos detentores de direitos sobre o patrimônio.", "d": "Fórmula: PL = Ativos − Passivos.", "p": "Pegadinha: deduzir despesas ou somar receitas."}, {"q": "Direitos sobre o PL são direitos sobre o quê?", "a": "Sobre o valor remanescente dos ativos após deduzidos todos os passivos.", "e": "O PL representa reivindicação residual, não obrigação de transferir recurso econômico como passivo.", "d": "Residual é palavra-chave.", "p": "Não confunda participação societária com passivo."}, {"q": "O que é receita no CPC 00?", "a": "Aumentos nos ativos ou reduções nos passivos que resultam em aumento no patrimônio líquido, exceto contribuições de detentores de direitos sobre o patrimônio.", "e": "Receita aumenta o PL por desempenho, não por aporte dos sócios.", "d": "Receita = aumenta ativo ou reduz passivo e aumenta PL.", "p": "Aporte de capital não é receita."}, {"q": "O reconhecimento da receita ocorre quando?", "a": "Ocorre simultaneamente ao reconhecimento de aumento de ativo ou diminuição de passivo.", "e": "A receita acompanha o efeito patrimonial que aumenta o PL, exceto contribuições dos sócios.", "d": "Se aumentou ativo por venda, pode haver receita.", "p": "Pegadinha: reconhecer só quando receber dinheiro."}, {"q": "O que é despesa no CPC 00?", "a": "Reduções nos ativos ou aumentos nos passivos que resultam em redução no patrimônio líquido, exceto distribuições aos detentores de direitos sobre o patrimônio.", "e": "Despesa reduz o PL por desempenho, não por distribuição aos sócios.", "d": "Despesa = reduz ativo ou aumenta passivo e reduz PL.", "p": "Dividendos/distribuições não são despesas."}, {"q": "Gasto sem benefício futuro deve ser reconhecido como quê?", "a": "Despesa do período.", "e": "Se não há expectativa de benefício econômico além do período corrente, não há ativo.", "d": "Sem benefício futuro provável: despesa.", "p": "Pegadinha: classificar automaticamente como custo ou ativo."}, {"q": "Custos de transporte de produtos até clientes podem ser despesa?", "a": "Sim, quando consumidos para entregar produtos e descartados, podem representar despesas do período.", "e": "A análise depende da natureza e do benefício econômico esperado.", "d": "Em prova, itens para transporte até cliente geralmente não formam estoque final.", "p": "Cuidado com “todo gasto industrial é custo”."}, {"q": "O que é reconhecimento contábil?", "a": "É captar um item que atende à definição de elemento nas demonstrações, incluindo-o no balanço ou na demonstração de resultado.", "e": "Reconhecer envolve descrição em palavras e valor monetário.", "d": "Definição do elemento é necessária, mas não suficiente isoladamente.", "p": "Pegadinha: dizer que enquadrar na definição basta para reconhecer."}, {"q": "Atender à definição de ativo/passivo/PL basta para reconhecimento?", "a": "Não. O reconhecimento também deve fornecer informação relevante e representação fidedigna.", "e": "Pode haver incerteza de existência, baixa probabilidade ou dificuldade de mensuração que afete o reconhecimento.", "d": "Definição não é condição suficiente.", "p": "Cebraspe cobra muito essa negativa."}, {"q": "Como a incerteza afeta o reconhecimento?", "a": "Incerteza sobre existência, baixa probabilidade de fluxo de benefícios ou mensuração incerta pode afetar relevância e fidedignidade.", "e": "Nem toda incerteza impede reconhecimento, mas pode exigir divulgação ou mensuração adequada.", "d": "Analise relevância e representação fidedigna.", "p": "Pegadinha: qualquer incerteza impede reconhecimento."}, {"q": "Probabilidade é usada no reconhecimento?", "a": "Sim, ajuda a avaliar incerteza sobre a entrada ou saída de benefícios econômicos futuros.", "e": "O CPC 00 atual não usa probabilidade como critério rígido único para todos os elementos, mas ela influencia a utilidade da informação.", "d": "Probabilidade entra na análise de reconhecimento.", "p": "Cuidado com regra mecânica absoluta."}, {"q": "Quando um passivo exigível por serviço contratado deve ser reconhecido?", "a": "Quando o serviço é executado, a entidade tem obrigação presente e o valor é adequadamente mensurável.", "e": "Antes da execução, pode haver apenas contrato executório, sem obrigação líquida por serviço recebido.", "d": "Serviço entregue + obrigação de pagar = passivo.", "p": "Pegadinha: reconhecer na assinatura do contrato sem serviço executado."}, {"q": "O que é desreconhecimento?", "a": "É a retirada total ou parcial de ativo ou passivo reconhecido das demonstrações contábeis.", "e": "Ocorre quando o item deixa de atender à definição ou quando a entidade perde controle/obrigação é extinta.", "d": "Baixa contábil = desreconhecimento.", "p": "Pegadinha: confundir com depreciação ou mensuração."}, {"q": "Qual é o objetivo do desreconhecimento?", "a": "Representar fielmente ativos e passivos mantidos após a transação e a mudança nos recursos ou reivindicações da entidade.", "e": "Busca evidenciar o que saiu, o que ficou e os efeitos no desempenho.", "d": "Desreconhecimento exige olhar para o antes e depois.", "p": "Não é simples exclusão sem análise."}, {"q": "O que é mensuração?", "a": "É o processo de determinar o valor monetário pelo qual elementos são reconhecidos e apresentados nas demonstrações.", "e": "Mensuração envolve escolher base adequada de mensuração.", "d": "Mensuração responde: por quanto registrar?", "p": "Pegadinha: confundir reconhecimento com mensuração."}, {"q": "Quais são as categorias gerais de bases de mensuração?", "a": "Custo histórico e valor atual.", "e": "Custo histórico usa informações derivadas do preço da transação; valor atual reflete condições na data de mensuração.", "d": "Duas famílias: histórico e atual.", "p": "A banca pode misturar conceitos de custo corrente, valor justo e valor em uso."}, {"q": "O que é custo histórico de um ativo?", "a": "Valor dos custos incorridos na aquisição ou criação do ativo, incluindo a contraprestação paga e custos de transação atribuíveis.", "e": "Reflete preço da transação na data inicial, ajustado quando aplicável.", "d": "Custo histórico olha para a transação passada.", "p": "Pegadinha: chamar custo histórico de valor de saída atual."}, {"q": "O que é custo histórico de um passivo?", "a": "Valor da contraprestação recebida para assumir o passivo, menos custos de transação, quando aplicável.", "e": "Também pode incluir valor incorrido ao assumir a obrigação.", "d": "Passivo no custo histórico olha para a origem da obrigação.", "p": "Não confunda com valor para liquidar hoje."}, {"q": "O que são bases de valor atual?", "a": "Bases que usam informações atualizadas para refletir condições na data de mensuração.", "e": "Incluem valor justo, valor em uso/valor de cumprimento e custo corrente.", "d": "Valor atual = condições da data de mensuração.", "p": "Pegadinha: dizer que valor atual é sempre custo histórico corrigido."}, {"q": "O que é valor justo?", "a": "Preço que seria recebido pela venda de um ativo ou pago pela transferência de um passivo em transação ordenada entre participantes do mercado na data de mensuração.", "e": "É valor de saída baseado em participantes de mercado.", "d": "Valor justo: preço de saída.", "p": "Não confunda com custo corrente, que é valor de entrada."}, {"q": "O que é valor em uso?", "a": "Valor presente dos fluxos de caixa ou outros benefícios econômicos que a entidade espera obter do uso contínuo de um ativo e de sua baixa final.", "e": "É específico da entidade, ligado ao uso do ativo.", "d": "CPC 01 usa muito valor em uso no teste de recuperabilidade.", "p": "Pegadinha: esquecer a baixa final."}, {"q": "O que é valor de cumprimento de um passivo?", "a": "Valor presente do caixa ou outros recursos econômicos que a entidade espera transferir para cumprir a obrigação.", "e": "É específico da entidade e considera cumprimento da obrigação.", "d": "Passivo: valor de cumprimento; ativo: valor em uso.", "p": "Pegadinha: confundir com valor justo de transferência."}, {"q": "O que é custo corrente de um ativo?", "a": "Custo de ativo equivalente na data de mensuração, incluindo a contraprestação que seria paga e custos de transação necessários.", "e": "É valor de entrada atual, não valor de venda.", "d": "Custo corrente = quanto custaria repor/adquirir hoje.", "p": "Pegadinha: dizer que é preço obtido na venda."}, {"q": "O que é custo corrente de um passivo?", "a": "Contraprestação que seria recebida por passivo equivalente na data de mensuração, menos custos de transação que seriam incorridos.", "e": "Também reflete condições atuais na data da mensuração.", "d": "Para passivo, observe “recebida por assumir”.", "p": "Pegadinha: somar custos de transação de forma errada, dependendo do enunciado."}, {"q": "Qual base é adequada para conhecer gasto de reposição de estoques?", "a": "Custo corrente.", "e": "Se a pergunta quer saber quanto seria necessário gastar para repor o ativo, a base é custo corrente.", "d": "Reposição = custo corrente.", "p": "Banca troca por valor presente."}, {"q": "Valor presente dos fluxos futuros de um ativo é custo corrente?", "a": "Não. Valor presente dos fluxos esperados do uso contínuo é valor em uso.", "e": "Custo corrente é valor de entrada atual para ativo equivalente.", "d": "Fluxo futuro descontado = valor em uso.", "p": "Pegadinha frequente no Cebraspe."}, {"q": "Preço que seria obtido com venda de ativo é custo corrente?", "a": "Não. Isso se aproxima de valor justo, pois representa valor de saída.", "e": "Custo corrente é quanto custaria adquirir/repor o ativo na data de mensuração.", "d": "Venda = saída; reposição = entrada.", "p": "Questão direta: custo corrente indica preço de venda? Errado."}, {"q": "Como características qualitativas influenciam a mensuração?", "a": "A escolha da base de mensuração deve produzir informação relevante e representação fidedigna, considerando melhorias e custo.", "e": "Não existe uma base ideal para todos os casos.", "d": "Mensuração é julgamento orientado pela utilidade da informação.", "p": "Pegadinha: custo histórico sempre é melhor ou valor justo sempre é obrigatório."}, {"q": "Comparabilidade pode ser afetada por mudança de mensuração?", "a": "Sim. Mudar a base pode reduzir comparabilidade, mas pode ser justificado por maior relevância ou fidedignidade.", "e": "Consistência ajuda, mas não é absoluta.", "d": "Mudança deve ter motivo contábil válido.", "p": "Pegadinha: mudança sempre prejudica e nunca pode ocorrer."}, {"q": "Verificabilidade melhora com quais bases?", "a": "Com bases que geram avaliações corroboráveis direta ou indiretamente, como preços observáveis ou dados de entrada verificáveis.", "e": "Quanto mais observável o dado, maior a verificabilidade.", "d": "Preço de mercado observável favorece verificação direta.", "p": "Estimativas podem ser verificáveis indiretamente."}, {"q": "Compreensibilidade pode ser afetada por mudança de base?", "a": "Sim. Mudanças podem tornar demonstrações menos compreensíveis, mas podem ser justificadas por informações mais relevantes.", "e": "Divulgação adequada ajuda o usuário a entender a mudança.", "d": "Mudança relevante pode compensar redução de compreensibilidade.", "p": "Pegadinha: toda redução de compreensibilidade torna a mudança proibida."}, {"q": "O que é apresentação e divulgação no CPC 00?", "a": "É a forma de comunicar informações sobre elementos reconhecidos, itens não reconhecidos, natureza, riscos e incertezas.", "e": "Boa comunicação melhora utilidade da informação financeira.", "d": "Apresentar não é só colocar número; envolve explicação.", "p": "Pegadinha: achar que só valores reconhecidos importam."}, {"q": "O que significa classificar informações adequadamente?", "a": "Agrupar itens semelhantes e separar itens diferentes para fornecer informação útil.", "e": "Classificação ajuda compreensão, comparabilidade e análise do usuário.", "d": "Classificar bem evita misturar fenômenos distintos.", "p": "Pegadinha: separar demais sem utilidade também pode prejudicar."}, {"q": "O que é agregação?", "a": "É a soma ou agrupamento de ativos, passivos, PL, receitas ou despesas com características compartilhadas.", "e": "Agregação torna a informação mais resumida e compreensível.", "d": "Serve para evitar excesso de detalhes irrelevantes.", "p": "Pegadinha: agregar itens diferentes e perder informação relevante."}, {"q": "O que é desagregação?", "a": "É separar componentes de um item quando isso fornece informação mais útil aos usuários.", "e": "Pode evidenciar natureza, função, risco ou incerteza diferentes.", "d": "Desagregar quando a informação separada é relevante.", "p": "Não desagregue apenas para aumentar volume de dados."}];
+
+const KEY = "flashcards_cpc00_prof_moreira_blue_v1";
+let state = JSON.parse(localStorage.getItem(KEY) || "null") || {
+  index: 0, favorites: [], dominated: [], seconds: 0
+};
+let flipped = false;
+
+const el = id => document.getElementById(id);
+const cardEl = el("card");
+
+function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+
+function formatTime(s) {
+  const h = String(Math.floor(s/3600)).padStart(2,"0");
+  const m = String(Math.floor((s%3600)/60)).padStart(2,"0");
+  const sec = String(s%60).padStart(2,"0");
+  return `${h}:${m}:${sec}`;
+}
+
+function render() {
+  const c = cards[state.index];
+  flipped = false;
+  cardEl.classList.remove("flipped");
+  el("question").textContent = c.q;
+  el("answer").textContent = c.a;
+  el("explanation").textContent = c.e;
+  el("tip").textContent = c.d;
+  el("trap").textContent = c.p;
+  el("currentStat").textContent = `Cartão ${state.index+1}/${cards.length}`;
+  el("favStat").textContent = state.favorites.length;
+  el("domStat").textContent = state.dominated.length;
+  el("timeStat").textContent = formatTime(state.seconds);
+  el("progressText").textContent = `Cartão ${state.index+1} de ${cards.length}`;
+  const pct = Math.round(((state.index+1)/cards.length)*100);
+  el("progressPct").textContent = pct + "%";
+  el("progressFill").style.width = pct + "%";
+  el("fav").classList.toggle("activeFav", state.favorites.includes(state.index));
+  el("dom").classList.toggle("activeDom", state.dominated.includes(state.index));
+  buildGrid();
+  save();
+}
+
+function buildGrid() {
+  const grid = el("grid");
+  grid.innerHTML = "";
+  cards.forEach((_, i) => {
+    const n = document.createElement("div");
+    n.className = "num";
+    if (i === state.index) n.classList.add("current");
+    if (state.dominated.includes(i)) n.classList.add("dominated");
+    if (state.favorites.includes(i)) n.classList.add("favorite");
+    n.textContent = i + 1;
+    n.onclick = () => { state.index = i; render(); window.scrollTo({top:0, behavior:"smooth"}); };
+    grid.appendChild(n);
+  });
+}
+
+cardEl.addEventListener("click", () => {
+  flipped = !flipped;
+  cardEl.classList.toggle("flipped", flipped);
+});
+cardEl.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); cardEl.click(); }
+});
+
+el("prev").onclick = () => { state.index = (state.index - 1 + cards.length) % cards.length; render(); };
+el("next").onclick = () => { state.index = (state.index + 1) % cards.length; render(); };
+el("fav").onclick = () => {
+  const i = state.index;
+  state.favorites = state.favorites.includes(i) ? state.favorites.filter(x=>x!==i) : [...state.favorites, i];
+  render();
+};
+el("dom").onclick = () => {
+  const i = state.index;
+  state.dominated = state.dominated.includes(i) ? state.dominated.filter(x=>x!==i) : [...state.dominated, i];
+  render();
+};
+el("restart").onclick = () => {
+  if(confirm("Deseja reiniciar os flashcards e apagar favoritos, dominados e tempo?")) {
+    state = { index:0, favorites:[], dominated:[], seconds:0 };
+    render();
+  }
+};
+el("menu").onclick = () => el("gridPanel").classList.toggle("show");
+
+setInterval(() => {
+  state.seconds++;
+  el("timeStat").textContent = formatTime(state.seconds);
+  save();
+}, 1000);
+
+render();
+</script>
+</body>
+</html>
